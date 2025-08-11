@@ -1,0 +1,7 @@
+Primera Compra de Producto
+Hola <%= @product_creator.first_name %>,
+¡Felicidades! Tu producto **<%= @purchase.product.name %>** ha sido comprado por primera vez.
+Detalles de la compra:
+-Producto: <%= @purchase.product.name %>
+-Cliente: <%= @purchase.customer.first_name %> <%= @purchase.customer.last_name %>
+-Fecha: <%= @purchase.created_at.strftime("%d/%m/%Y %H:%M") %>

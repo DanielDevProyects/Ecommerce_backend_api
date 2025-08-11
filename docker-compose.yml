@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15.3
+    volumes:
+      - ./tmp/db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234567890
+      POSTGRES_DB: ecommerce_backend_development
+    ports:
+      - "5436:5432"
+  redis:
+    image: redis:7.0.5-alpine
+    ports:
+      - "6380:6379"
+  web:
+    build: .
+    command: rails server -b 0.0.0.0
+    volumes:
+      - .:/app
+    ports:
+      - "3002:3000"
+    depends_on:
+      - db
+      - redis
+    environment:
+      DATABASE_URL: postgresql://postgres:1234567890@db:5432/ecommerce_backend_development
+
+  sidekiq:
+    build: .
+    command: bundle exec sidekiq -C config/sidekiq.yml
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+      - redis
+    environment:
+      DATABASE_URL: postgresql://postgres:1234567890@db:5432/ecommerce_backend_development
+      REDIS_URL: redis://redis:6379/0
+      RAILS_ENV: development
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ecommerce@example.com
+      PGADMIN_DEFAULT_PASSWORD: 1234567890
+    ports:
+      - "5051:80"
+    depends_on:
+      - db

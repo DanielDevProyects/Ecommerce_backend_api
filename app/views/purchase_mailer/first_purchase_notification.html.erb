@@ -1,0 +1,16 @@
+<h1>Primera Compra de Producto</h1>
+<p>
+  Hola <%= @product_creator.first_name %>,
+</p>
+<p>
+  ¡Felicidades! Tu producto **<%= @purchase.product.name %>** ha sido comprado por primera vez.
+</p>
+<p>
+  Detalles de la compra:
+  <ul>
+    <li>Producto: <%= @purchase.product.name %></li>
+    <li>Cliente: <%= @purchase.customer.first_name %> <%= @purchase.customer.last_name %></li>
+    <li>Fecha: <%= @purchase.created_at.strftime("%d/%m/%Y %H:%M") %></li>
+  </ul>
+</p>
+
