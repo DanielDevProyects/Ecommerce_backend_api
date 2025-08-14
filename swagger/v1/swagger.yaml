@@ -1,0 +1,183 @@
+---
+openapi: 3.0.1
+info:
+  title: E-commerce API
+  version: v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+- bearerAuth: []
+paths:
+  "/products/most_purchased_by_category":
+    get:
+      summary: Retrieves most purchased products by category
+      tags:
+      - - Products
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Products retrieved successfully
+          content:
+            application/json:
+              examples:
+                example_0:
+                  value:
+                    message: Productos más comprados por cada categoría obtenidos
+                      exitosamente
+                    total_categories: 2
+                    data:
+                    - category: Books
+                      products:
+                      - name: Sci-Fi Novel
+                        purchase_count: 1
+                    - category: Electronics
+                      products:
+                      - name: Smart TV
+                        purchase_count: 5
+                      - name: Gaming Laptop
+                        purchase_count: 3
+        '401':
+          description: Unauthorized
+  "/products/most_collected_by_category":
+    get:
+      summary: Retrieves most collected products by category
+      tags:
+      - - Products
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Products retrieved successfully
+          content:
+            application/json:
+              examples:
+                example_0:
+                  value:
+                    message: Productos que mas han recaudado por cada categoría obtenidos
+                      exitosamente
+                    total_categories: 2
+                    data:
+                    - category: Books
+                      products:
+                      - name: Sci-Fi Novel
+                        total_revenue: 20.0
+                    - category: Electronics
+                      products:
+                      - name: Smart TV
+                        total_revenue: 25000.0
+                      - name: Gaming Laptop
+                        total_revenue: 18000.0
+        '401':
+          description: Unauthorized
+  "/purchases/list_purchases_by_admin":
+    get:
+      summary: Retrieves a list of purchases for admin
+      tags:
+      - - Purchases
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date_from
+        in: query
+        description: Start date for purchases
+        schema:
+          type: string
+      - name: date_end
+        in: query
+        description: End date for purchases
+        schema:
+          type: string
+      - name: id_category
+        in: query
+        description: Category ID
+        schema:
+          type: integer
+      - name: id_customer
+        in: query
+        description: Customer ID
+        schema:
+          type: integer
+      - name: id_admin
+        in: query
+        description: Admin ID
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Purchases list retrieved successfully
+          content:
+            application/json:
+              examples:
+                example_0:
+                  value:
+                    message: Lista de compras obtenida exitosamente
+                    data:
+                    - id: 1
+                      quantity: 1
+                      total_price: '100.0'
+                      created_at: '2024-01-01T00:00:00.000Z'
+                      name: Product Name
+                      price: '100.0'
+                      first_name: Customer First Name
+                      last_name: Customer Last Name
+        '401':
+          description: Unauthorized
+  "/purchases/list_purchases_count_by_granularity":
+    get:
+      summary: Retrieves purchase counts grouped by granularity
+      tags:
+      - - Purchases
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date_from
+        in: query
+        description: Start date for purchases
+        schema:
+          type: string
+      - name: date_end
+        in: query
+        description: End date for purchases
+        schema:
+          type: string
+      - name: id_category
+        in: query
+        description: Category ID
+        schema:
+          type: integer
+      - name: id_customer
+        in: query
+        description: Customer ID
+        schema:
+          type: integer
+      - name: id_admin
+        in: query
+        description: Admin ID
+        schema:
+          type: integer
+      - name: granularity
+        in: query
+        description: Granularity (hour, day, week, month, year)
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Purchase counts retrieved successfully
+          content:
+            application/json:
+              examples:
+                example_0:
+                  value:
+                    message: Cantidad de compras por day obtenida exitosamente
+                    data:
+                      '2024-01-01': 1
+                      '2024-01-02': 1
+        '400':
+          description: Invalid granularity
+        '401':
+          description: Unauthorized

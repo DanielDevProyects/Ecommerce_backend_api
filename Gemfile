@@ -33,7 +33,7 @@ gem "bootsnap", require: false
 gem "audited"
 
 gem 'caxlsx'
-gem 'axlsx_rails'
+gem 'caxlsx_rails'
 gem 'sidekiq'
 gem 'redis'
 gem 'sidekiq-cron'
@@ -48,6 +48,12 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
   gem 'letter_opener_web'
+  gem 'rspec-rails'
+  gem 'factory_bot_rails'
+  gem 'rswag'
+  gem 'rswag-ui'
+  gem 'rswag-api'
+  gem 'rails-erd', require: false
 end
 
 

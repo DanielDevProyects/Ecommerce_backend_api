@@ -1,12 +1,26 @@
 Rails.application.routes.draw do
+  mount Rswag::Ui::Engine => '/api-docs'
+  mount Rswag::Api::Engine => '/api-docs' # Make sure this line is present
   require 'sidekiq/web'
   
   post "/login" => "auth#login"
 
   resources :users
-  resources :products
+  resources :products do
+    collection do
+      get 'most_purchased_by_category', to: 'products#get_most_purchased_products_by_category'
+      get 'most_collected_by_category', to: 'products#get_most_collected_products_by_category'
+    end
+  end
+
   resources :categories
-  resources :purchases, only: [:create, :destroy]
+  resources :purchases do
+    collection do
+      get 'list_purchases_by_admin', to: 'purchases#get_list_purchases_by_admin'
+      get 'list_purchases_count_by_granularity', to: 'purchases#get_list_purchases_count_by_granularity'
+    end
+  end
+   
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
@@ -23,9 +37,5 @@ Rails.application.routes.draw do
   if Rails.env.development?
     mount LetterOpenerWeb::Engine, at: "/letter_opener"
   end
-
-  Rails.application.routes.draw do
-    # ... tus otras rutas ...
-    mount Sidekiq::Web => '/sidekiq'
-  end
+  mount Sidekiq::Web => '/sidekiq'
 end
