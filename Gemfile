@@ -50,10 +50,12 @@ group :development, :test do
   gem 'letter_opener_web'
   gem 'rspec-rails'
   gem 'factory_bot_rails'
-  gem 'rswag'
-  gem 'rswag-ui'
-  gem 'rswag-api'
+  gem 'rswag', '~> 3.0.0.pre'
+  gem 'rswag-ui', '~> 3.0.0.pre'
+  gem 'rswag-api', '~> 3.0.0.pre'
+  gem 'rswag-specs', '~> 3.0.0.pre'
   gem 'rails-erd', require: false
+  gem 'database_cleaner'
 end
 
 

@@ -1,3 +1,4 @@
+require 'swagger_helper'
 require 'rails_helper'
 
 RSpec.describe "Products", type: :request do
@@ -5,7 +6,7 @@ RSpec.describe "Products", type: :request do
   let!(:auth_headers) do
     payload = { user_id: admin_user.id, exp: 24.hours.from_now.to_i }
     jwt_token = JWT.encode(payload, Rails.application.credentials.secret_key_base, 'HS256')
-    { 'Authorization' => "Bearer #{jwt_token}" }
+    { Authorization: "Bearer #{jwt_token}" } # Usa la clave como un símbolo
   end
 
   # Crea los objetos de prueba que usaremos en los tests
@@ -31,13 +32,11 @@ RSpec.describe "Products", type: :request do
     path '/products/most_purchased_by_category' do
       get 'Retrieves most purchased products by category' do
         tags ['Products']
-        security [bearerAuth: []]
-
+        
         response '200', 'Products retrieved successfully' do
           before do
             get '/products/most_purchased_by_category', headers: auth_headers
           end
-
           examples 'application/json' => {
             message: 'Productos más comprados por cada categoría obtenidos exitosamente',
             total_categories: 2,
@@ -94,21 +93,25 @@ RSpec.describe "Products", type: :request do
                    }
                  },
                  required: %w[message total_categories data]
-
-          run_test! do |response|
-            json_response = JSON.parse(response.body, symbolize_names: true)
+               
+          it "returns a 200 response and the correct data" do
             expect(response).to have_http_status(:ok)
+            json_response = JSON.parse(response.body, symbolize_names: true)
             expect(json_response[:message]).to eq('Productos más comprados por cada categoría obtenidos exitosamente')
             expect(json_response[:total_categories]).to eq(2)
             expect(json_response[:data].count).to eq(2)
           end
+          
         end
 
         response '401', 'Unauthorized' do
           before do
-            get '/products/most_purchased_by_category' # No headers
+            get '/products/most_purchased_by_category'
           end
-          run_test!
+          it "returns a 401 response" do
+            expect(response).to have_http_status(:unauthorized)
+          end
+
         end
       end
     end
@@ -118,7 +121,6 @@ RSpec.describe "Products", type: :request do
     path '/products/most_collected_by_category' do
       get 'Retrieves most collected products by category' do
         tags ['Products']
-        security [bearerAuth: []]
 
         response '200', 'Products retrieved successfully' do
           before do
@@ -181,21 +183,24 @@ RSpec.describe "Products", type: :request do
                    }
                  },
                  required: %w[message total_categories data]
-
-          run_test! do |response|
+                   
+          it "returns a 200 response and the correct data" do
             json_response = JSON.parse(response.body, symbolize_names: true)
             expect(response).to have_http_status(:ok)
             expect(json_response[:message]).to eq('Productos que mas han recaudado por cada categoría obtenidos exitosamente')
             expect(json_response[:total_categories]).to eq(2)
             expect(json_response[:data].count).to eq(2)
           end
+          
         end
 
         response '401', 'Unauthorized' do
           before do
-            get '/products/most_collected_by_category' # No headers
+            get '/products/most_collected_by_category'
           end
-          run_test!
+          it "returns a 401 response" do
+            expect(response).to have_http_status(:unauthorized)
+          end
         end
       end
     end
