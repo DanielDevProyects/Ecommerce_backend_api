@@ -1,22 +1,21 @@
 class PurchasesController < ApplicationController
   before_action :authenticate_admin!, only: [:get_list_purchases_by_admin, :get_list_purchases_count_by_granularity]
 
-  # def create
-  #   @purchase = Purchase.new(purchase_params)
-  
-  #   if @purchase.save
-  #     # Notify the product creator if this is the first purchase
-  #     if @purchase.product.purchases.count == 1
-  #       PurchaseMailer.first_purchase_notification(@purchase).deliver_now
-  #     end
-  #     render json: { message: 'Tu compra ha sido realizada con éxito', purchase: @purchase }, status: :created
-  #   else
-  #     render json: { errors: @purchase.errors.full_messages }, status: :unprocessable_entity
-  #   end
-  # end
-
-  # def destroy
-  # end
+  def create
+    @purchase = Purchase.new(purchase_params)
+    Product.transaction do
+      product_for_lock = @purchase.product.lock!
+      if @purchase.save
+        # Verify if it's the first purchase of the product
+        if product_for_lock.purchases.count == 1
+          PurchaseMailer.first_purchase_notification(@purchase).deliver_now
+        end
+        render json: { message: 'Tu compra ha sido realizada con éxito', purchase: @purchase }, status: :created
+      else
+        render json: { errors: @purchase.errors.full_messages }, status: :unprocessable_entity
+      end
+    end
+  end
 
   def get_list_purchases_by_admin
     # Params
@@ -59,7 +58,7 @@ class PurchasesController < ApplicationController
     id_category = params[:id_category]
     id_customer = params[:id_customer]
     id_admin    = params[:id_admin]
-    granularity = params[:granularity] # hourly, daily, weekly, monthly, yearly
+    granularity = params[:granularity]
 
     # Valid granularity
     valid_granularities = %w[hour day week month year]

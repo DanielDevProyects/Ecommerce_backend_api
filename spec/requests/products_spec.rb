@@ -6,10 +6,9 @@ RSpec.describe "Products", type: :request do
   let!(:auth_headers) do
     payload = { user_id: admin_user.id, exp: 24.hours.from_now.to_i }
     jwt_token = JWT.encode(payload, Rails.application.credentials.secret_key_base, 'HS256')
-    { Authorization: "Bearer #{jwt_token}" } # Usa la clave como un símbolo
+    { Authorization: "Bearer #{jwt_token}" }
   end
 
-  # Crea los objetos de prueba que usaremos en los tests
   let!(:category_electronics) { create(:category, name: 'Electronics') }
   let!(:category_books) { create(:category, name: 'Books') }
 
@@ -18,13 +17,8 @@ RSpec.describe "Products", type: :request do
   let!(:product_novel) { create(:product, name: 'Sci-Fi Novel', categories: [category_books], price: 20) }
 
   before do
-    # Crea 5 compras para el Smart TV
     create_list(:purchase, 5, product: product_tv, total_price: 1000 * 5)
-
-    # Crea 3 compras para el Gaming Laptop
     create_list(:purchase, 3, product: product_laptop, total_price: 2000 * 3)
-
-    # Crea 1 compra para la novela
     create_list(:purchase, 1, product: product_novel, total_price: 20 * 1)
   end
 

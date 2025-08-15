@@ -1,0 +1,218 @@
+{
+	"info": {
+		"_postman_id": "38889b78-89ff-42de-a696-442abe8b0736",
+		"name": "EcommerceApi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11133557"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"admin1@example.com\",\n  \"password\": \"password123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3002/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:3002/purchases/list_purchases_by_admin?date_from=2025-08-01&date_end=2025-08-12&id_category=1&id_customer=1&id_admin=1",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTUwOTYwMjd9.HerPjdaQEDJ6jwJyhH2ckQlW_dmTF_WIDNIAR79KCGQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3002/purchases/list_purchases_by_admin?date_from=2025-08-01&date_end=2025-08-12&id_category=1&id_customer=1&id_admin=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"purchases",
+						"list_purchases_by_admin"
+					],
+					"query": [
+						{
+							"key": "date_from",
+							"value": "2025-08-01"
+						},
+						{
+							"key": "date_end",
+							"value": "2025-08-12"
+						},
+						{
+							"key": "id_category",
+							"value": "1"
+						},
+						{
+							"key": "id_customer",
+							"value": "1"
+						},
+						{
+							"key": "id_admin",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:3002/products/most_collected_by_category",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTUwOTYwMjd9.HerPjdaQEDJ6jwJyhH2ckQlW_dmTF_WIDNIAR79KCGQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3002/products/most_collected_by_category",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"products",
+						"most_collected_by_category"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:3002/products/most_purchased_by_category",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTUwNTQ3Njl9.6v5BS8KkWA6AWXqMTr3JFGdhvuqve814jz7tK4KT93U",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3002/products/most_purchased_by_category",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"products",
+						"most_purchased_by_category"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:3002/purchases/list_purchases_count_by_granularity?date_from=2025-08-01&date_end=2025-08-12&id_category=1&id_customer=2&id_admin=1&granularity=day",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTUwOTYwMjd9.HerPjdaQEDJ6jwJyhH2ckQlW_dmTF_WIDNIAR79KCGQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3002/purchases/list_purchases_count_by_granularity?date_from=2025-08-01&date_end=2025-08-12&id_category=1&id_customer=2&id_admin=1&granularity=day",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"purchases",
+						"list_purchases_count_by_granularity"
+					],
+					"query": [
+						{
+							"key": "date_from",
+							"value": "2025-08-01"
+						},
+						{
+							"key": "date_end",
+							"value": "2025-08-12"
+						},
+						{
+							"key": "id_category",
+							"value": "1"
+						},
+						{
+							"key": "id_customer",
+							"value": "2"
+						},
+						{
+							"key": "id_admin",
+							"value": "1"
+						},
+						{
+							"key": "granularity",
+							"value": "day"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

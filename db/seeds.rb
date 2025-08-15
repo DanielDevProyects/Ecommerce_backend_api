@@ -165,7 +165,7 @@ Purchase.create!(product: novela, customer: customer3, quantity: 2, price: novel
 Purchase.create!(product: novela, customer: customer4, quantity: 1, price: novela.price, total_price: novela.price * 1)
 Purchase.create!(product: novela, customer: customer5, quantity: 4, price: novela.price, total_price: novela.price * 4)
 
-# Crear algunas compras con fechas anteriores para simular historial
+# Se crean algunas compras con fechas anteriores para simular historial
 [computadora, televisor, mesa].each do |product|
   2.times do |i|
     Purchase.create!(
