@@ -1,5 +1,5 @@
 class PurchasesController < ApplicationController
-  before_action :authenticate_admin!, only: [:get_list_purchases_by_admin, :get_list_purchases_count_by_granularity]
+  before_action :authenticate_admin!, only: [:create, :get_list_purchases_by_admin, :get_list_purchases_count_by_granularity]
 
   def create
     @purchase = Purchase.new(purchase_params)
