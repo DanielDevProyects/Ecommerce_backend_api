@@ -35,7 +35,7 @@
 			"response": []
 		},
 		{
-			"name": "http://localhost:3002/purchases/list_purchases_by_admin?date_from=2025-08-01&date_end=2025-08-12&id_category=1&id_customer=1&id_admin=1",
+			"name": "Obtener listado de compras según parámetros.",
 			"request": {
 				"auth": {
 					"type": "bearer",
@@ -87,7 +87,7 @@
 			"response": []
 		},
 		{
-			"name": "http://localhost:3002/products/most_collected_by_category",
+			"name": "Obtener los 3 Productos que más han recaudado por categoría.",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -129,7 +129,7 @@
 			"response": []
 		},
 		{
-			"name": "http://localhost:3002/products/most_purchased_by_category",
+			"name": "Obtener los Productos más comprados por cada categoría.",
 			"request": {
 				"auth": {
 					"type": "bearer",
@@ -159,7 +159,7 @@
 			"response": []
 		},
 		{
-			"name": "http://localhost:3002/purchases/list_purchases_count_by_granularity?date_from=2025-08-01&date_end=2025-08-12&id_category=1&id_customer=2&id_admin=1&granularity=day",
+			"name": "Obtener cantidad de compras según granularidad.",
 			"request": {
 				"auth": {
 					"type": "bearer",
