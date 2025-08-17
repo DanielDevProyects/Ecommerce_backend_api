@@ -46,7 +46,7 @@ group :development, :test do
   gem "brakeman", require: false
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
-  gem "rubocop-rails-omakase", require: false
+  gem "rubocop-rails-omakase"
   gem 'letter_opener_web'
   gem 'rspec-rails'
   gem 'factory_bot_rails'
@@ -54,7 +54,7 @@ group :development, :test do
   gem 'rswag-ui', '~> 3.0.0.pre'
   gem 'rswag-api', '~> 3.0.0.pre'
   gem 'rswag-specs', '~> 3.0.0.pre'
-  gem 'rails-erd', require: false
+  gem 'rails-erd'
   gem 'database_cleaner'
 end
 
