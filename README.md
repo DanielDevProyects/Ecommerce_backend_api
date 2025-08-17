@@ -19,7 +19,7 @@ Instrucciones para levantar el proyecto:
 
 # JWT
 * Para simplificar el entorno de desarrollo y las pruebas, he incluido el archivo config/credentials/development.key en el repositorio.
-* Esto lo únicamente para facilitar la configuración inicial y permitir que los tokens JWT generados en un entorno local funcionen sin necesidad de sincronizar claves.
+* Esto lo hice únicamente para facilitar la configuración inicial y permitir que los tokens JWT generados en un entorno local funcionen sin necesidad de sincronizar claves.
 
 # DER
 <img width="733" height="720" alt="graphviz" src="https://github.com/user-attachments/assets/c05d43fc-bc35-4cad-a05d-2517f882c87b" />
