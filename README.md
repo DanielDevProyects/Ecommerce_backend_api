@@ -22,5 +22,4 @@ Instrucciones para levantar el proyecto:
 * Esto lo hice únicamente para facilitar la configuración inicial y permitir que los tokens JWT generados en un entorno local funcionen sin necesidad de sincronizar claves.
 
 # DER
-<img width="733" height="720" alt="graphviz" src="https://github.com/user-attachments/assets/c05d43fc-bc35-4cad-a05d-2517f882c87b" />
-  
+[erd.pdf](https://github.com/user-attachments/files/21823121/erd.pdf)
