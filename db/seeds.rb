@@ -165,23 +165,26 @@ Purchase.create!(product: novela, customer: customer3, quantity: 2, price: novel
 Purchase.create!(product: novela, customer: customer4, quantity: 1, price: novela.price, total_price: novela.price * 1)
 Purchase.create!(product: novela, customer: customer5, quantity: 4, price: novela.price, total_price: novela.price * 4)
 
-# Se crean algunas compras con fechas anteriores para simular historial
-[computadora, televisor, mesa].each do |product|
-  2.times do |i|
-    Purchase.create!(
-      product: product,
-      customer: [customer1, customer2, customer3].sample,
-      quantity: rand(1..2),
-      price: product.price,
-      total_price: product.price * rand(1..2),
-      created_at: rand(30.days).seconds.ago
-    )
-  end
+# Se crean 200 compras adicionales random
+
+all_products = Product.all
+all_customers = Customer.all
+
+200.times do
+  product = all_products.sample
+  customer = all_customers.sample
+
+  quantity = rand(1..5)
+  date_offset = rand(0..100).days.ago
+
+  Purchase.create!(
+    product: product,
+    customer: customer,
+    quantity: quantity,
+    price: product.price,
+    total_price: product.price * quantity,
+    created_at: date_offset
+  )
 end
 
-puts "Se crearon múltiples compras para probar el ranking por categorías:"
-puts "- Electrónica: Computadora (9 compras), Televisor (6 compras), Consola (6 compras)"
-puts "- Hogar y cocina: Mesa (9 compras), Silla (7 compras), Televisor (6 compras)"
-puts "- Videojuegos: Consola (6 compras)"
-puts "- Libros: Novela (10 compras)"
 puts "Total de compras creadas: #{Purchase.count}"
