@@ -35,58 +35,6 @@
 			"response": []
 		},
 		{
-			"name": "Obtener listado de compras según parámetros.",
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTUwOTYwMjd9.HerPjdaQEDJ6jwJyhH2ckQlW_dmTF_WIDNIAR79KCGQ",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:3002/purchases/list_purchases_by_admin?date_from=2025-08-01&date_end=2025-08-12&id_category=1&id_customer=1&id_admin=1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "3002",
-					"path": [
-						"purchases",
-						"list_purchases_by_admin"
-					],
-					"query": [
-						{
-							"key": "date_from",
-							"value": "2025-08-01"
-						},
-						{
-							"key": "date_end",
-							"value": "2025-08-12"
-						},
-						{
-							"key": "id_category",
-							"value": "1"
-						},
-						{
-							"key": "id_customer",
-							"value": "1"
-						},
-						{
-							"key": "id_admin",
-							"value": "1"
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
 			"name": "Obtener los 3 Productos que más han recaudado por categoría.",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
@@ -97,7 +45,7 @@
 					"bearer": [
 						{
 							"key": "token",
-							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTUwOTYwMjd9.HerPjdaQEDJ6jwJyhH2ckQlW_dmTF_WIDNIAR79KCGQ",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxMywiZXhwIjoxNzU1ODEzNjM2fQ.fWEN9eNRrK1pcgDAmE0daF4_2-rMGG8epo22dH9PC84",
 							"type": "string"
 						}
 					]
@@ -114,7 +62,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3002/products/most_collected_by_category",
+					"raw": "http://localhost:3002/products/most_collected_by_category?page=1&per_page=10",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -123,6 +71,16 @@
 					"path": [
 						"products",
 						"most_collected_by_category"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "10"
+						}
 					]
 				}
 			},
@@ -136,7 +94,7 @@
 					"bearer": [
 						{
 							"key": "token",
-							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTUwNTQ3Njl9.6v5BS8KkWA6AWXqMTr3JFGdhvuqve814jz7tK4KT93U",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTU5MTkzMzF9.vY3c_7U37foxNShwh_bRGanRWdnq8o7shBhhmU39Ttc",
 							"type": "string"
 						}
 					]
@@ -144,7 +102,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3002/products/most_purchased_by_category",
+					"raw": "http://localhost:3002/products/most_purchased_by_category?page=1&per_page=10",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -153,6 +111,16 @@
 					"path": [
 						"products",
 						"most_purchased_by_category"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "10"
+						}
 					]
 				}
 			},
@@ -166,7 +134,7 @@
 					"bearer": [
 						{
 							"key": "token",
-							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTUwOTYwMjd9.HerPjdaQEDJ6jwJyhH2ckQlW_dmTF_WIDNIAR79KCGQ",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTU4NzI3ODB9.t9fKmjd5e8M5lvk2ktH90Zjr02hT48tYITntoIFPPBY",
 							"type": "string"
 						}
 					]
@@ -174,7 +142,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3002/purchases/list_purchases_count_by_granularity?date_from=2025-08-01&date_end=2025-08-12&id_category=1&id_customer=2&id_admin=1&granularity=day",
+					"raw": "http://localhost:3002/purchases/list_purchases_count_by_granularity?date_from=2025-08-01&date_end=2025-08-21&id_category=2&id_customer=1&id_admin=2&granularity=hour",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -191,23 +159,83 @@
 						},
 						{
 							"key": "date_end",
-							"value": "2025-08-12"
+							"value": "2025-08-21"
 						},
 						{
 							"key": "id_category",
-							"value": "1"
-						},
-						{
-							"key": "id_customer",
 							"value": "2"
 						},
 						{
-							"key": "id_admin",
+							"key": "id_customer",
 							"value": "1"
 						},
 						{
+							"key": "id_admin",
+							"value": "2"
+						},
+						{
 							"key": "granularity",
-							"value": "day"
+							"value": "hour"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener listado de compras según parámetros.",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTU5MTkzMzF9.vY3c_7U37foxNShwh_bRGanRWdnq8o7shBhhmU39Ttc",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3002/purchases/list_purchases_by_admin?date_from=2025-08-01&date_end=2025-08-18&id_category=2&id_customer=1&id_admin=2&page=1&per_page=10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"purchases",
+						"list_purchases_by_admin"
+					],
+					"query": [
+						{
+							"key": "date_from",
+							"value": "2025-08-01"
+						},
+						{
+							"key": "date_end",
+							"value": "2025-08-18"
+						},
+						{
+							"key": "id_category",
+							"value": "2"
+						},
+						{
+							"key": "id_customer",
+							"value": "1"
+						},
+						{
+							"key": "id_admin",
+							"value": "2"
+						},
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "10"
 						}
 					]
 				}

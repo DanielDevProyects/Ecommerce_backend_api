@@ -170,7 +170,7 @@ Purchase.create!(product: novela, customer: customer5, quantity: 4, price: novel
 all_products = Product.all
 all_customers = Customer.all
 
-200.times do
+500.times do
   product = all_products.sample
   customer = all_customers.sample
 

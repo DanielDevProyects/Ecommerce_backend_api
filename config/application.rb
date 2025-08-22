@@ -36,5 +36,7 @@ module App
     config.middleware.use ActionDispatch::Cookies
     config.middleware.use ActionDispatch::Session::CookieStore, key: '_my_app_session'
     config.middleware.use ActionDispatch::Flash
+
+    config.middleware.use Rack::Attack
   end
 end
