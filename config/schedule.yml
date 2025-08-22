@@ -1,5 +1,5 @@
 daily_report_job:
-  cron: '0 0 * * *'  # Ejecutar a medianoche todos los días
+  cron: '0 0 * * *' # Daily at midnight
   class: 'DailyReportWorker'
   queue: default
   description: 'Genera y envía el reporte de compras diarias.'

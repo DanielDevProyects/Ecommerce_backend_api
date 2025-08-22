@@ -55,13 +55,12 @@ RSpec.describe "Purchases", type: :request do
           end
 
           before do
-            # Primera solicitud para llenar la caché
+            # First request to populate the cache
             get '/purchases/list_purchases_by_admin', params: query_params, headers: auth_headers
-            # Segunda solicitud para asegurar que el caché se está utilizando
+            # Second request to ensure the cache is being used
             get '/purchases/list_purchases_by_admin', params: query_params, headers: auth_headers
           end
 
-          # Ejemplo actualizado para incluir la paginación
           examples 'application/json' => {
             message: 'Lista de compras obtenida exitosamente',
             data: [
@@ -94,7 +93,7 @@ RSpec.describe "Purchases", type: :request do
             }
           }
 
-          # Schema actualizado para incluir la paginación
+          # Schema for the response
           schema type: :object,
             properties: {
               message: { type: :string },
